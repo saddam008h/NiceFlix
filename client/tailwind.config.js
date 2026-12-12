@@ -9,6 +9,12 @@ module.exports = {
       ...defaultTheme.screens,
     },
     extend: {
+      opacity: {
+        15: "0.15",
+        35: "0.35",
+        65: "0.65",
+        85: "0.85",
+      },
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', ...defaultTheme.fontFamily.sans],
       },
