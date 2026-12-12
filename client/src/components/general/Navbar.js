@@ -119,7 +119,7 @@ const Navbar = () => {
       >
         <div className="flex xl:p-3 mr-auto font-semibold text-lg text-white ">
           <div className="text-red-500 xl:mr-10  mr-2 font-extrabold xl:text-3xl">
-            NiceFlix
+            NextWatch
           </div>
           {/* responsive */}
           <div
