@@ -93,15 +93,6 @@ export default function Footer() {
             >
               <i className="bx bxl-github text-xl"></i>
             </a>
-            <a
-              href="https://www.linkedin.com/in/saddam-hussain-3719b2248"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="LinkedIn"
-              className="grid place-items-center h-9 w-9 rounded-full bg-white/5 ring-1 ring-white/10 text-slate-300 hover:text-white hover:bg-brand-500/20 hover:ring-brand-400/40 transition"
-            >
-              <i className="bx bxl-linkedin text-xl"></i>
-            </a>
           </div>
         </div>
       </div>
