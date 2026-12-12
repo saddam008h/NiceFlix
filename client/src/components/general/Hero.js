@@ -122,7 +122,8 @@ const Hero = ({ data, error }) => {
             {/* Readability overlays */}
             <div className="absolute inset-0 bg-gradient-to-r from-background via-background/70 to-transparent lg:via-background/50" />
             <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-black/30" />
-            <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-brand-500/20 blur-3xl" />
+            <div className="pointer-events-none absolute top-1/3 -left-24 h-72 w-72 rounded-full bg-brand-500/15 blur-3xl" />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-background to-transparent" />
           </div>
 
           {/* Copy */}

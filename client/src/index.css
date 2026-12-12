@@ -233,15 +233,15 @@ body {
 
 /* Underlined tab bar used on details, artist and account pages */
 .nw-tab {
-  @apply relative -mb-px py-4 text-sm sm:text-base font-semibold text-slate-400 transition-colors hover:text-white;
+  @apply relative shrink-0 whitespace-nowrap py-4 text-sm sm:text-base font-semibold text-slate-400 transition-colors hover:text-white;
 }
 .nw-tab::after {
   content: "";
-  @apply absolute left-1/2 bottom-0 h-0.5 w-0 -translate-x-1/2 rounded-full bg-brand-gradient transition-all duration-300;
+  @apply absolute left-0 bottom-0 h-0.5 w-0 rounded-full bg-brand-gradient transition-all duration-300;
 }
 .nw-tab-active {
   @apply text-white;
 }
 .nw-tab-active::after {
-  @apply w-3/5;
+  @apply w-full;
 }

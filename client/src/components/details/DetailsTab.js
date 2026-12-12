@@ -51,9 +51,7 @@ const DetailsTab = ({ data, mediaType }) => {
     <div className="w-full">
       {/* Tab Header */}
       <div
-        className={`grid ${
-          mediaType === "movie" ? "grid-cols-3" : "grid-cols-4"
-        } gap-1 mx-4 md:mx-10 lg:mx-12 mb-8 xl:mb-12 border-b border-white/10`}
+        className={`flex gap-6 sm:gap-10 overflow-x-auto mx-4 md:mx-10 lg:mx-12 mb-8 xl:mb-12 border-b border-white/10`}
       >
         <button
           onClick={handleOverview}

@@ -28,7 +28,7 @@ const UserTabs = ({ token }) => {
   return (
     <div className="w-full pb-4 md:pb-10 lg:pb-12">
       {/* Tab Header */}
-      <div className="grid grid-cols-3 gap-1 mx-4 md:mx-10 lg:mx-12 mb-8 xl:mb-12 border-b border-white/10">
+      <div className="flex gap-6 sm:gap-10 overflow-x-auto mx-4 md:mx-10 lg:mx-12 mb-8 xl:mb-12 border-b border-white/10">
         <button
           onClick={handleMovies}
           className={`nw-tab ${
