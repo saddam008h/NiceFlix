@@ -21,7 +21,7 @@ const ArtistCredits = ({ data }) => {
         <div className="grid grid-cols-1 gap-1 sm:flex sm:items-center sm:gap-2">
           <span className="text-sm sm:text-base font-medium">Department</span>
           <select
-            className="select select-sm sm:select-md focus:outline-none bg-nav"
+            className="select select-sm sm:select-md focus:outline-none bg-card border-white/10 rounded-xl"
             onChange={handleDepartmentFilter}
           >
             <option className="focus:outline-none" value="">
@@ -45,7 +45,7 @@ const ArtistCredits = ({ data }) => {
         <div className="grid grid-cols-1 gap-1 sm:flex sm:items-center sm:gap-2">
           <span className="text-sm sm:text-base font-medium">Media</span>
           <select
-            className="select select-sm sm:select-md focus:outline-none bg-nav"
+            className="select select-sm sm:select-md focus:outline-none bg-card border-white/10 rounded-xl"
             onChange={handleMediaFilter}
           >
             <option defaultValue className="focus:outline-none" value="">

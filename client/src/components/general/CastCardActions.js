@@ -140,7 +140,7 @@ const CastCardActions = ({ mediaType }) => {
                 )[0]._id
               }
               onClick={handleRemoveLike}
-              className={`bg-tab-active hover:bg-tabs btn btn-block justify-start gap-2 mb-2 ${
+              className={`bg-tabs hover:bg-brand-500/20 border-white/5 hover:border-brand-400/40 btn btn-block justify-start gap-2 mb-2 ${
                 removeLikeLoading ? "btn-active loading btn-disabled" : ""
               }`}
             >
@@ -150,7 +150,7 @@ const CastCardActions = ({ mediaType }) => {
           ) : (
             <button
               onClick={handleLike}
-              className={`bg-tab-active hover:bg-tabs btn btn-block justify-start gap-2 mb-2 ${
+              className={`bg-tabs hover:bg-brand-500/20 border-white/5 hover:border-brand-400/40 btn btn-block justify-start gap-2 mb-2 ${
                 likeLoading ? "btn-active loading btn-disabled" : ""
               }`}
             >
@@ -178,7 +178,7 @@ const CastCardActions = ({ mediaType }) => {
                 )[0]._id
               }
               onClick={handleRemoveWatchLater}
-              className={`bg-tab-active hover:bg-tabs btn btn-block justify-start gap-2 mb-2 ${
+              className={`bg-tabs hover:bg-brand-500/20 border-white/5 hover:border-brand-400/40 btn btn-block justify-start gap-2 mb-2 ${
                 removeWatchLaterLoading ? "btn-active loading btn-disabled" : ""
               }`}
             >
@@ -188,7 +188,7 @@ const CastCardActions = ({ mediaType }) => {
           ) : (
             <button
               onClick={handleWatchLater}
-              className={`bg-tab-active hover:bg-tabs btn btn-block justify-start gap-2 mb-2 ${
+              className={`bg-tabs hover:bg-brand-500/20 border-white/5 hover:border-brand-400/40 btn btn-block justify-start gap-2 mb-2 ${
                 watchLoading ? "btn-active loading btn-disabled" : ""
               }`}
             >
@@ -222,7 +222,7 @@ const CastCardActions = ({ mediaType }) => {
             <p className="text-center">Please Login/Register to add items to your collection.</p>
             <Link
               to="/account"
-              className="bg-tab-active hover:bg-tabs btn btn-block gap-2 mt-3 mb-2"
+              className="bg-tabs hover:bg-brand-500/20 border-white/5 hover:border-brand-400/40 btn btn-block gap-2 mt-3 mb-2"
             >
               Login / Register
             </Link>

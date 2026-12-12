@@ -28,27 +28,27 @@ const UserTabs = ({ token }) => {
   return (
     <div className="w-full pb-4 md:pb-10 lg:pb-12">
       {/* Tab Header */}
-      <div className="grid grid-cols-3 justify-center mb-10 xl:mb-16 bg-card">
+      <div className="grid grid-cols-3 gap-1 mx-4 md:mx-10 lg:mx-12 mb-8 xl:mb-12 border-b border-white/10">
         <button
           onClick={handleMovies}
-          className={`h-auto text-xs sm:text-base xl:text-lg xl:font-medium tab tab-lg tab-boxed py-5 md:py-5 ${
-            movies ? "tab-active" : ""
+          className={`nw-tab ${
+            movies ? "nw-tab-active" : ""
           }`}
         >
           MOVIES
         </button>
         <button
           onClick={handleShows}
-          className={`h-auto text-xs sm:text-base xl:text-lg xl:font-medium tab tab-lg tab-boxed md:py-5 ${
-            shows ? "tab-active" : ""
+          className={`nw-tab ${
+            shows ? "nw-tab-active" : ""
           }`}
         >
           SHOWS
         </button>
         <button
           onClick={handlePerson}
-          className={`h-auto text-xs sm:text-base xl:text-lg xl:font-medium tab tab-lg tab-boxed md:py-5 ${
-            person ? "tab-active" : ""
+          className={`nw-tab ${
+            person ? "nw-tab-active" : ""
           }`}
         >
           PERSON

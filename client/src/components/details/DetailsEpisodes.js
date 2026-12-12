@@ -27,7 +27,7 @@ const DetailsEpisodes = ({seasons}) => {
       <h2 className="text-xl lg:text-2xl font-medium mb-4 md:mb-5">Episodes</h2>
 
       {seasons && seasons.seasons &&
-        <select className="select focus:outline-none bg-nav mb-8" onChange={handleFilter}>
+        <select className="select focus:outline-none bg-card border-white/10 rounded-xl mb-8" onChange={handleFilter}>
           {seasons.seasons.map((option, index) => (
             <option key={option.id} className="focus:outline-none" value={option.season_number}>{option.name}</option>
           ))}
@@ -41,7 +41,7 @@ const DetailsEpisodes = ({seasons}) => {
           data.episodes.map((item) => (
             <div
               key={item.id}
-              className="w-full aspect-video h-auto carousel-item flex flex-col rounded-md bg-nav cursor-pointer transition-all hover:scale-105 ease-in"
+              className="w-full aspect-video h-auto carousel-item flex flex-col rounded-xl overflow-hidden bg-card ring-1 ring-white/5 cursor-pointer transition duration-300 hover:-translate-y-1 hover:ring-brand-400/50 hover:shadow-glow"
             >
               <LazyImage
                 src={item.still_path ? backdrop + item.still_path : EmptyHero}

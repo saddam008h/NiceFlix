@@ -53,41 +53,41 @@ const DetailsTab = ({ data, mediaType }) => {
       <div
         className={`grid ${
           mediaType === "movie" ? "grid-cols-3" : "grid-cols-4"
-        } justify-center mb-10 xl:mb-16 bg-card`}
+        } gap-1 mx-4 md:mx-10 lg:mx-12 mb-8 xl:mb-12 border-b border-white/10`}
       >
         <button
           onClick={handleOverview}
-          className={`h-auto text-xs sm:text-base xl:text-lg xl:font-medium tab tab-lg tab-boxed py-5 md:py-5 ${
-            overview ? "tab-active" : ""
+          className={`nw-tab ${
+            overview ? "nw-tab-active" : ""
           }`}
         >
-          OVERVIEW
+          Overview
         </button>
         {mediaType !== "movie" && (
           <button
             onClick={handleEpisodes}
-            className={`h-auto text-xs sm:text-base xl:text-lg xl:font-medium tab tab-lg tab-boxed py-5 md:py-5 ${
-              episodes ? "tab-active" : ""
+            className={`nw-tab ${
+              episodes ? "nw-tab-active" : ""
             }`}
           >
-            EPISODES
+            Episodes
           </button>
         )}
         <button
           onClick={handleVideos}
-          className={`h-auto text-xs sm:text-base xl:text-lg xl:font-medium tab tab-lg tab-boxed py-5 md:py-5 ${
-            videos ? "tab-active" : ""
+          className={`nw-tab ${
+            videos ? "nw-tab-active" : ""
           }`}
         >
-          VIDEOS
+          Videos
         </button>
         <button
           onClick={handlePhotos}
-          className={`h-auto text-xs sm:text-base xl:text-lg xl:font-medium tab tab-lg tab-boxed py-5 md:py-5 ${
-            photos ? "tab-active" : ""
+          className={`nw-tab ${
+            photos ? "nw-tab-active" : ""
           }`}
         >
-          PHOTOS
+          Photos
         </button>
       </div>
 
@@ -99,20 +99,20 @@ const DetailsTab = ({ data, mediaType }) => {
             overview ? "" : "hidden"
           }`}
         >
-          <div className="w-full max-w-[20vw] h-fit aspect-[0.67/1] hidden lg:block bg-nav">
+          <div className="w-full max-w-[20vw] h-fit aspect-[0.67/1] hidden lg:block bg-card rounded-2xl overflow-hidden ring-1 ring-white/10 shadow-card media-fill">
             <LazyImage
               src={data && data.poster_path ? poster + data.poster_path : EmptyCard}
               placeholder={LoadingCard}  
             />
           </div>
           <div className="w-full">
-            <h2 className="text-xl font-medium mb-4 md:mb-5">Summary</h2>
-            <p className="mb-8 md:mb-10">{data?.overview}</p>
-            <div className="grid grid-cols-1 gap-1 lg:grid-cols-2 2xl:grid-cols-1 mb-10">
+            <h2 className="section-title mb-4 md:mb-5">Summary</h2>
+            <p className="mb-8 md:mb-10 max-w-3xl leading-relaxed text-slate-300">{data?.overview}</p>
+            <div className="grid grid-cols-1 gap-x-8 gap-y-3 lg:grid-cols-2 2xl:grid-cols-1 mb-10 rounded-2xl bg-card/60 ring-1 ring-white/5 p-5 md:p-6 text-slate-200">
 
               {data && data.release_date &&
               <div className="grid grid-cols-2">
-                <p className="font-medium">Released</p>
+                <p className="text-sm font-medium text-slate-400">Released</p>
                 <span className="">
                   {new Date(data.release_date).toLocaleDateString("en-us", {
                     day: "numeric",
@@ -125,7 +125,7 @@ const DetailsTab = ({ data, mediaType }) => {
 
               {data && data.first_air_date &&
               <div className="grid grid-cols-2">
-                <p className="font-medium">First Aired</p>
+                <p className="text-sm font-medium text-slate-400">First Aired</p>
                 <span>
                   {new Date(data.first_air_date).toLocaleDateString("en-US", {
                     day: "numeric",
@@ -138,7 +138,7 @@ const DetailsTab = ({ data, mediaType }) => {
 
               {data && data.last_air_date &&
               <div className="grid grid-cols-2">
-                <p className="font-medium">Last Aired</p>
+                <p className="text-sm font-medium text-slate-400">Last Aired</p>
                 <span>
                   {new Date(data.last_air_date).toLocaleDateString("en-US", {
                     day: "numeric",
@@ -149,9 +149,9 @@ const DetailsTab = ({ data, mediaType }) => {
               </div>
               }
 
-              {data && data.runtime &&
+              {data && data.runtime > 0 &&
               <div className="grid grid-cols-2">
-                <p className="font-medium">Runtime</p>
+                <p className="text-sm font-medium text-slate-400">Runtime</p>
                 <span>
                   {Math.floor(data.runtime / 60)}h {data.runtime % 60}min
                 </span>
@@ -160,10 +160,10 @@ const DetailsTab = ({ data, mediaType }) => {
 
               {data && data.casts &&
               <div className="grid grid-cols-2">
-                <p className="font-medium">Director</p>
+                <p className="text-sm font-medium text-slate-400">Director</p>
                 <span>
                   {data.casts.crew.filter((i) => i.job === "Director").map(d => (
-                    <Link className="bg-card hover:bg-nav btn btn-xs mr-1 my-1 md:my-0" to={`/person/${d.id}`} key={d.id}>{d.name}</Link>
+                    <Link className="chip mr-1.5 my-1" to={`/person/${d.id}`} key={d.id}>{d.name}</Link>
                   ))}
                 </span>
               </div>
@@ -171,35 +171,35 @@ const DetailsTab = ({ data, mediaType }) => {
 
               {data && data.created_by &&
               <div className="grid grid-cols-2">
-                <p className="font-medium">Created by</p>
+                <p className="text-sm font-medium text-slate-400">Created by</p>
                 <span>
                   {data.created_by.map(d => (
-                    <Link className="bg-card hover:bg-nav btn btn-xs mr-1 my-1 md:my-0" to={`/person/${d.id}`} key={d.id}>{d.name}</Link>
+                    <Link className="chip mr-1.5 my-1" to={`/person/${d.id}`} key={d.id}>{d.name}</Link>
                   ))}
                 </span>
               </div>
               }
 
-              {data && data.budget &&
+              {data && data.budget > 0 &&
               <div className="grid grid-cols-2">
-                <p className="font-medium">Budget</p>
+                <p className="text-sm font-medium text-slate-400">Budget</p>
                 <span>${data.budget.toLocaleString()}</span>
               </div>
               }
 
-              {data && data.revenue &&
+              {data && data.revenue > 0 &&
               <div className="grid grid-cols-2">
-                <p className="font-medium">Revenue</p>
+                <p className="text-sm font-medium text-slate-400">Revenue</p>
                 <span>${data.revenue.toLocaleString()}</span>
               </div>
               }
 
               <div className="grid grid-cols-2">
-                <p className="font-medium">Genre</p>
+                <p className="text-sm font-medium text-slate-400">Genre</p>
                 <span>
                   {data?.genres.map((d) => (
                     <Link
-                      className="bg-card hover:bg-nav btn btn-xs mr-1 my-1 md:my-0"
+                      className="chip mr-1.5 my-1"
                       to={
                         mediaType === "movie"
                           ? `/movies/genre/${d.id}`
@@ -215,29 +215,29 @@ const DetailsTab = ({ data, mediaType }) => {
 
               {data && data.number_of_seasons &&
               <div className="grid grid-cols-2">
-                <p className="font-medium">Seasons</p>
+                <p className="text-sm font-medium text-slate-400">Seasons</p>
                 <span>{data.number_of_seasons}</span>
               </div>
               }
 
               {data && data.number_of_episodes &&
               <div className="grid grid-cols-2">
-                <p className="font-medium">Episodes</p>
+                <p className="text-sm font-medium text-slate-400">Episodes</p>
                 <span>{data.number_of_episodes}</span>
               </div>
               }
 
               <div className="grid grid-cols-2">
-                <p className="font-medium">Status</p>
+                <p className="text-sm font-medium text-slate-400">Status</p>
                 <span>{data?.status}</span>
               </div>
               <div className="grid grid-cols-2">
-                <p className="font-medium">Language</p>
+                <p className="text-sm font-medium text-slate-400">Language</p>
                 <span>{data?.spoken_languages.map(d => d.name).join(", ")}</span>
               </div>
 
               <div className="grid grid-cols-2">
-                <p className="font-medium">Production</p>
+                <p className="text-sm font-medium text-slate-400">Production</p>
                 <span>
                   {data?.production_companies.map((d) => d.name).join(", ")}
                 </span>
@@ -245,7 +245,7 @@ const DetailsTab = ({ data, mediaType }) => {
 
               {data && data.networks &&
               <div className="grid grid-cols-2">
-              <p className="font-medium">Network</p>
+              <p className="text-sm font-medium text-slate-400">Network</p>
               <span>
                 {data?.networks.map((d) => d.name).join(", ")}
               </span>
@@ -256,27 +256,27 @@ const DetailsTab = ({ data, mediaType }) => {
             <div className="flex gap-5">
               {data?.external_ids.instagram_id &&
               <a href={`https://instagram.com/${data?.external_ids.instagram_id}`} target="_blank" rel="noreferrer">
-              <FaInstagram className="text-xl lg:2xl hover:text-white" />
+              <FaInstagram className="text-xl lg:2xl hover:text-brand-300 transition" />
               </a>
               }
               {data?.external_ids.twitter_id && 
               <a href={`https://twitter.com/${data?.external_ids.twitter_id}`} target="_blank" rel="noreferrer">
-              <FaTwitter className="text-xl lg:2xl hover:text-white" />
+              <FaTwitter className="text-xl lg:2xl hover:text-brand-300 transition" />
               </a>
               }
               {data?.external_ids.facebook_id && 
               <a href={`https://facebook.com/${data?.external_ids.facebook_id}`} target="_blank" rel="noreferrer">
-              <FaFacebookF className="text-xl lg:2xl hover:text-white" />
+              <FaFacebookF className="text-xl lg:2xl hover:text-brand-300 transition" />
               </a>
               }
               {data?.external_ids.imdb_id && 
               <a href={`https://imdb.com/title/${data?.external_ids.imdb_id}`} target="_blank" rel="noreferrer">
-              <FaImdb className="text-xl lg:2xl hover:text-white" />
+              <FaImdb className="text-xl lg:2xl hover:text-brand-300 transition" />
               </a>
               }
               {data?.homepage && 
               <a href={data.homepage} target="_blank" rel="noreferrer">
-              <FaGlobe className="text-xl lg:2xl hover:text-white" />
+              <FaGlobe className="text-xl lg:2xl hover:text-brand-300 transition" />
               </a>
               }            
 

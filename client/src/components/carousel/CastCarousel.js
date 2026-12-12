@@ -1,15 +1,12 @@
-import { Link } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
-import LoadingCard from "../../assets/LoadingCard.svg";
 import EmptyCard from "../../assets/EmptyCard.svg";
-import LazyImage from "../../loaders/LazyImage";
 import { useSelector, useDispatch } from "react-redux";
 
 import { FaChevronLeft } from "@react-icons/all-files/fa/FaChevronLeft";
 import { FaChevronRight } from "@react-icons/all-files/fa/FaChevronRight";
-import { FaEllipsisH } from "@react-icons/all-files/fa/FaEllipsisH";
 
 import CastCardActions from "../general/CastCardActions";
+import PosterCard from "../general/PosterCard";
 import { setCastCardAction } from "../../redux/layoutSlice";
 import { setUserInfo } from "../../redux/userSlice";
 
@@ -76,21 +73,21 @@ const CastCarousel = ({data, heading}) => {
         }
       };
   return (
-    <div className="w-full pl-4 md:pl-10 lg:pl-12">
+    <section className="w-full pl-4 md:pl-10 lg:pl-12">
 
       {/* Card Actions Body */}
       {castCardAction && <CastCardActions mediaType="person" />}
 
       {/* Heading */}
-      <div className="flex items-center font-medium mt-10 mb-2 sm:mb-3 md:mb-4 gap-4">
-        <h2 className="text-lg sm:text-2xl text-white">{heading}</h2>
+      <div className="mt-10 md:mt-12 mb-1 flex items-center gap-4 pr-4 md:pr-10 lg:pr-12">
+        <h2 className="section-title">{heading}</h2>
       </div>
 
       {/* Carousel Wrapper */}
       <div className="relative h-fit w-full">
         {/* Carousel */}
         <div
-          className="carousel w-full lg:py-4 py-2 pr-2 space-x-4 rounded-box"
+          className="carousel w-full py-4 pr-2 space-x-4"
           ref={itemsContainerRef}
           onScroll={dynamicWidth > 768 ? handleScroll : () => null}
           onLoad={dynamicWidth > 768 ? handleScroll : () => null}
@@ -99,61 +96,38 @@ const CastCarousel = ({data, heading}) => {
           {dynamicWidth > 768 && (
             <div
               ref={leftButtonRef}
-              className="hidden absolute top-[35%] -left-6 carousel-item z-10"
+              className="hidden absolute top-[36%] -left-5 carousel-item z-10"
             >
               <button
-                className="btn btn-ghost btn-circle"
+                aria-label="Scroll left"
+                className="grid h-11 w-11 place-items-center rounded-full bg-ink-900/90 text-white ring-1 ring-white/15 shadow-card backdrop-blur transition hover:bg-brand-500 hover:ring-brand-400"
                 onClick={() => handleSlider("left")}
               >
-                <FaChevronLeft className="text-white text-4xl cursor-pointer" />
+                <FaChevronLeft className="text-base" />
               </button>
             </div>
           )}
 
           {/* Items Container */}
           <div
-            className="flex gap-3 transition-all ease-in"
+            className="flex gap-3 md:gap-4 transition-all ease-in"
             ref={carouselContainerRef}
           >
             {/* Item */}
             {data &&
               data.map((item) => (
-                <div
-                  key={item.id}
-                  className={`last:mr-4 last:md:mr-10 last:lg:mr-12 aspect-[0.67/1] w-[26vw] xs:w-[28vw] sm:w-[22vw] md:w-[17vw] lg:w-[14.5vw] xl:w-[13.5vw] 2xl:w-[12vw] h-auto carousel-item flex flex-col rounded-md bg-nav cursor-pointer transition-all hover:scale-105 ease-in`}
-                >
-                  <Link aria-label="card" to={`/person/${item.id}`}>
-                  <LazyImage
-                    src={
-                      item.profile_path ? poster + item.profile_path : EmptyCard
-                    }
-                    placeholder={LoadingCard}
-                    type="card"
-                  />
-                  </Link>
-                  <div className="flex flex-col gap-1 px-2 py-1 sm:py-2">
-                    <Link aria-label="card" to={`/person/${item.id}`} className="hidden sm:block">
-                    <h2 className="text-sm font-medium truncate">
-                      {item.original_title || item.original_name}
-                    </h2>
-                    <h3 className="text-xs font-light truncate">
-                      {item.character}
-                    </h3>
-                    </Link>
-
-                    {/* Card Actions */}
-                    <div
-                      className="w-full flex justify-end items-center"
-                      onClick={() => {
-                        dispatch(setCastCardAction(true));
-                        dispatch(setUserInfo(item));
-                      }}
-                    >
-                      <FaEllipsisH className="text-lg" />
-                    </div>
-
-                  </div>
-                </div>
+                <PosterCard
+                  key={item.credit_id || item.id}
+                  className="carousel-item last:mr-4 last:md:mr-10 last:lg:mr-12 w-[28vw] sm:w-[22vw] md:w-[17vw] lg:w-[14.5vw] xl:w-[13vw] 2xl:w-[11.5vw]"
+                  to={`/person/${item.id}`}
+                  src={item.profile_path ? poster + item.profile_path : EmptyCard}
+                  title={item.name || item.original_name || item.original_title}
+                  subtitle={item.character}
+                  onMore={() => {
+                    dispatch(setCastCardAction(true));
+                    dispatch(setUserInfo(item));
+                  }}
+                />
               ))}
           </div>
         </div>
@@ -162,18 +136,19 @@ const CastCarousel = ({data, heading}) => {
         {dynamicWidth > 768 && (
           <div
             ref={rightButtonRef}
-            className="hidden md:block absolute top-[35%] right-0 carousel-item z-10"
+            className="hidden md:block absolute top-[36%] right-3 carousel-item z-10"
           >
             <button
-              className="btn btn-ghost btn-circle"
+              aria-label="Scroll right"
+              className="grid h-11 w-11 place-items-center rounded-full bg-ink-900/90 text-white ring-1 ring-white/15 shadow-card backdrop-blur transition hover:bg-brand-500 hover:ring-brand-400"
               onClick={() => handleSlider("right")}
             >
-              <FaChevronRight className="text-white text-4xl cursor-pointer" />
+              <FaChevronRight className="text-base" />
             </button>
           </div>
         )}
       </div>
-    </div>
+    </section>
   );
 }
 export default CastCarousel

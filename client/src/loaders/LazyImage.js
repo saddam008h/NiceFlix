@@ -47,7 +47,7 @@ const LazyImage = ({ src, placeholder, type }) => {
           loading
             ? "h-0 w-0 hidden"
             : type === "card"
-            ? "rounded-t-md h-full w-full object-cover fadeImage"
+            ? "h-full w-full object-cover fadeImage"
             : "h-full w-full object-cover fadeImage"
         }
         onLoad={() => setLoading(false)}

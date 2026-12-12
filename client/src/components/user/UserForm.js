@@ -46,25 +46,30 @@ const UserForm = () => {
   }
 
   return (
-    <div className="w-full min-h-screen flex justify-center items-center lg:mt-12  p-4 md:p-10 lg:p-12">
+    <div className="w-full min-h-screen flex justify-center items-center pt-24 p-4 md:p-10 lg:p-12">
       {/* Card Wrapper */}
       <div className="w-full max-w-md md:max-w-4xl flex justify-center items-center">
         {/* Card Container */}
-        <div className="w-full px-4 pt-4 pb-8 mb-24 bg-zinc-800 border border-gray-700 flex justify-center items-center gap-10 md:pb-24 md:mb-24 md:px-10 md:py-12 lg:px-12 lg:py-16 rounded-md">
+        <div className="w-full px-4 pt-4 pb-8 mb-24 bg-card/70 ring-1 ring-white/10 shadow-card backdrop-blur flex justify-center items-center gap-10 md:pb-24 md:mb-24 md:px-10 md:py-12 lg:px-12 lg:py-16 rounded-2xl">
           {/* Form  */}
           <div className="form-control w-full">
-            <h1 className="text-2xl md:text-3xl lg:text-5xl font-medium mb-4">
-              {page === "login" ? "Login" : "Register"}
+            <h1 className="text-2xl md:text-3xl lg:text-4xl font-extrabold tracking-tight text-white mb-1">
+              {page === "login" ? "Welcome back" : "Create your account"}
             </h1>
+            <p className="text-sm text-slate-400 mb-4">
+              {page === "login"
+                ? "Sign in to keep your watchlist and favorites in sync."
+                : "Save movies, shows and people to your lists in seconds."}
+            </p>
             {page === "register" && (
               <div className="form-control">
                 <label className="label">
-                  <span className="label-text">First Name</span>
+                  <span className="label-text text-slate-300">First name</span>
                 </label>
                 <input
                   type="text"
-                  placeholder="first name"
-                  className="input input-bordered focus:outline-none bg-background"
+                  placeholder="Your first name"
+                  className="input input-bordered rounded-xl border-white/10 bg-background focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-500/30"
                   onChange={(e) => setFirstName(e.target.value)}
                   value={firstName}
                 />
@@ -72,35 +77,35 @@ const UserForm = () => {
             )}
             <div className="form-control">
               <label className="label">
-                <span className="label-text">Email</span>
+                <span className="label-text text-slate-300">Email</span>
               </label>
               <input
                 type="email"
-                placeholder="email"
-                className="input input-bordered focus:outline-none bg-background"
+                placeholder="you@example.com"
+                className="input input-bordered rounded-xl border-white/10 bg-background focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-500/30"
                 onChange={(e) => setEmail(e.target.value)}
                 value={email}
               />
             </div>
             <div className="form-control">
               <label className="label">
-                <span className="label-text">Password</span>
+                <span className="label-text text-slate-300">Password</span>
               </label>
               <input
                 type="password"
-                placeholder="password"
-                className="input input-bordered focus:outline-none bg-background"
+                placeholder="Your password"
+                className="input input-bordered rounded-xl border-white/10 bg-background focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-500/30"
                 onChange={(e) => setPassword(e.target.value)}
                 value={password}
               />
               <label className="label">
                 <button
                   onClick={handlePage}
-                  className="label-text-alt link link-hover"
+                  className="label-text-alt text-brand-300 hover:text-brand-200 link link-hover"
                 >
                   {page === "login"
-                    ? "Don't have an account? Register Here"
-                    : "Already have an account? Login Here"}
+                    ? "New to NextWatch? Create an account"
+                    : "Already have an account? Sign in"}
                 </button>
               </label>
             </div>
@@ -124,23 +129,23 @@ const UserForm = () => {
 
             <div className="form-control mt-6">
               {!registerLoading && page === "register" && (
-                <button className="btn bg-yellow-700 hover:bg-yellow-800" onClick={handleSubmit}>
-                  Register
+                <button className="btn-brand justify-center" onClick={handleSubmit}>
+                  Create account
                 </button>
               )}
               {registerLoading && page === "register" && (
-                <button className="btn btn-active  bg-yellow-700 hover:bg-yellow-800 loading btn-disabled">
-                  Registering
+                <button className="btn btn-primary loading btn-disabled rounded-xl">
+                  Creating account
                 </button>
               )}
               {!loginLoading && page === "login" && (
-                <button className="btn bg-yellow-700 hover:bg-yellow-800" onClick={handleSubmit}>
-                  Login
+                <button className="btn-brand justify-center" onClick={handleSubmit}>
+                  Sign in
                 </button>
               )}
               {loginLoading && page === "login" && (
-                <button className="btn btn-active bg-yellow-700 hover:bg-yellow-800 loading btn-disabled">
-                  Logging
+                <button className="btn btn-primary loading btn-disabled rounded-xl">
+                  Signing in
                 </button>
               )}
             </div>

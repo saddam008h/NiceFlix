@@ -5,7 +5,7 @@ const UserListing = ({ data, saveType }) => {
     <div className="w-full mt-5">
       <table className="w-full border-collapse mb-8 md:mb-10">
         <thead>
-          <tr className="text-left bg-nav grid grid-cols-2 md:grid-cols-3 items-center justify-center p-3">
+          <tr className="text-left text-xs uppercase tracking-wider text-slate-400 bg-card rounded-t-xl grid grid-cols-2 md:grid-cols-3 items-center justify-center p-3">
             <th>ID</th>
             <th>NAME</th>
             <th className="hidden md:block">SAVE TYPE</th>
@@ -18,7 +18,7 @@ const UserListing = ({ data, saveType }) => {
               .map((item) => (
                 <tr
                   key={item._id}
-                  className="bg-card border-b border-b-nav grid grid-cols-2 md:grid-cols-3 items-center justify-center p-3"
+                  className="bg-card/50 hover:bg-card border-b border-white/5 transition grid grid-cols-2 md:grid-cols-3 items-center justify-center p-3"
                 >
                   <td>{item.mediaId}</td>
                   <td className="md:mr-8">

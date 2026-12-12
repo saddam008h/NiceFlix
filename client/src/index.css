@@ -10,18 +10,134 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
   width: 100%;
   min-height: 100vh;
-  background-color: #111;
+  background-color: #070a13;
+  color: #cbd5e1;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
 }
-.navbar-scrolled{
-  background-color: black;
+
+::selection {
+  background: rgba(124, 92, 255, 0.45);
+  color: #fff;
 }
+
+/* Keyboard focus that is easy to see on dark surfaces */
+:focus-visible {
+  outline: 2px solid #9479ff;
+  outline-offset: 2px;
+}
+
+/* Slim themed scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #252f4a transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: #252f4a;
+  border-radius: 999px;
+  border: 2px solid #070a13;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #36415f;
+}
+
+/* Carousels scroll sideways without a visible bar */
+.carousel {
+  scrollbar-width: none;
+}
+.carousel::-webkit-scrollbar {
+  display: none;
+}
+
+@layer components {
+  .text-gradient {
+    background-image: linear-gradient(135deg, #a996ff 0%, #22d3ee 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .btn-brand {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white bg-brand-gradient shadow-glow transition duration-200 hover:brightness-110 hover:shadow-glow-lg active:scale-[0.98];
+  }
+
+  .btn-glass {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white bg-white/10 ring-1 ring-white/15 backdrop-blur-md transition duration-200 hover:bg-white/20;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-medium text-brand-100 bg-brand-500/10 ring-1 ring-brand-400/30 transition hover:bg-brand-500/25 hover:text-white;
+  }
+
+  .section-title {
+    @apply flex items-center gap-3 text-lg sm:text-2xl font-bold tracking-tight text-white;
+  }
+
+  .section-title::before {
+    content: "";
+    @apply block h-5 sm:h-6 w-1 rounded-full bg-brand-gradient;
+  }
+}
+
+/* Images rendered by LazyImage fill their frame */
+.media-fill > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.poster-zoom > img {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.group:hover .poster-zoom > img {
+  transform: scale(1.06);
+}
+
+/* Navbar becomes solid glass once the page scrolls or on inner pages */
+.navbar-solid {
+  background-color: rgba(7, 10, 19, 0.82);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.clamp-2,
+.clamp-3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.clamp-2 {
+  -webkit-line-clamp: 2;
+}
+.clamp-3 {
+  -webkit-line-clamp: 3;
+}
+
+@media (max-width: 639px) {
+  .hero-overview {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+}
+
 .tab.tab-active {
-  background-color: #333;
+  background-color: transparent;
 }
 
 .space-x-4 > :not([hidden]) ~ :not([hidden]) {
@@ -45,20 +161,11 @@ body {
   display: none;
 }
 
-@media (min-width: 1024px) {
-  .react-player__play-icon {
-    display: none;
-  }
-}
-
-/* SearchBar */
-
-
 /* fadeImage */
 .fadeImage {
   animation-name: fadingImage;
-  animation-duration: 300ms;
-  animation-timing-function: ease-in-out;
+  animation-duration: 400ms;
+  animation-timing-function: ease-out;
 }
 
 @keyframes fadingImage {
@@ -73,36 +180,68 @@ body {
 /* fadeHeroText */
 .fadeHeroText {
   animation-name: fadingHeroText;
-  animation-duration: 1000ms;
-  animation-timing-function: ease-in-out;
+  animation-duration: 900ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @keyframes fadingHeroText {
   from {
     opacity: 0;
-    transform: translateY(25px);
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
     transform: translateY(0px);
   }
 }
-.arrow {
+
+/* Skeleton shimmer used by the loading screens */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: #111829;
+}
+.skeleton::after {
+  content: "";
   position: absolute;
-  top: -10px;
-  left: calc(50% - 10px); /* Adjust the value (-10px) as needed to center the arrow horizontally */
-  width: 0;
-  height: 0;
-  border-left: 10px solid transparent;
-  border-right: 10px solid transparent;
-  border-bottom: 10px solid ; /* Adjust the color as desired */
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(148, 121, 255, 0.08),
+    transparent
+  );
+  animation: shimmer 1.6s infinite;
+}
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
 }
 
-/* search box */
-
-
-.search-input-container{
-  transition: transform 0.5s ease;
-  transform: translateX(0%);
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
+/* Underlined tab bar used on details, artist and account pages */
+.nw-tab {
+  @apply relative -mb-px py-4 text-sm sm:text-base font-semibold text-slate-400 transition-colors hover:text-white;
+}
+.nw-tab::after {
+  content: "";
+  @apply absolute left-1/2 bottom-0 h-0.5 w-0 -translate-x-1/2 rounded-full bg-brand-gradient transition-all duration-300;
+}
+.nw-tab-active {
+  @apply text-white;
+}
+.nw-tab-active::after {
+  @apply w-3/5;
+}

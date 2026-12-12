@@ -13,7 +13,7 @@ const DetailsVideos = ({data}) => {
     <div className="w-full">
 
       {/* Filter */}
-      <select className="select focus:outline-none bg-nav mb-8" onChange={handleFilter}>
+      <select className="select focus:outline-none bg-card border-white/10 rounded-xl mb-8" onChange={handleFilter}>
         <option defaultValue className="focus:outline-none" value="">All</option>
         <option className="focus:outline-none" value="Behind the Scenes">Behind the Scenes</option>
         <option className="focus:outline-none" value="Teaser">Teaser</option>
@@ -29,7 +29,7 @@ const DetailsVideos = ({data}) => {
           data.filter(item => item.type.includes(videoFilter)).map((item) => (
             <div
               key={item.id}
-              className="w-full h-auto carousel-item flex flex-col rounded-md bg-nav cursor-pointer transition-all hover:scale-105 ease-in"
+              className="w-full h-auto carousel-item flex flex-col rounded-xl overflow-hidden bg-card ring-1 ring-white/5 cursor-pointer transition duration-300 hover:-translate-y-1 hover:ring-brand-400/50 hover:shadow-glow"
             >
               <div className="aspect-video w-full h-full">
                <ReactPlayer

@@ -2,16 +2,16 @@ const UserDetails = () => {
   return (
     <div className="w-full p-4 md:p-10 lg:p-12">
       {/* Mobile & Tablet Heading */}
-      <div className="lg:hidden h-6 lg:h-8 w-2/4 md:w-1/4 mb-3 lg:mb-5 bg-tab-active animate-pulse"></div>
+      <div className="lg:hidden h-6 lg:h-8 w-2/4 md:w-1/4 mb-3 lg:mb-5 skeleton rounded-md"></div>
 
       <div className="w-full lg:flex flex-nowrap gap-4 md:gap-10">
         {/* Image */}
         {/* w-[45%] lg:w-full lg:max-h-[556px] lg:max-w-[370px] */}
-        <div className="mr-2 mb-2 md:mr-4 float-left clear-both lg:float-none aspect-[0.67/1] h-auto w-[40vw] xl:w-[30vw] 2xl:w-[20vw] bg-nav animate-pulse"></div>
+        <div className="mr-2 mb-2 md:mr-4 float-left clear-both lg:float-none aspect-[0.67/1] h-auto w-[40vw] xl:w-[30vw] 2xl:w-[20vw] skeleton rounded-xl"></div>
         {/* Texts */}
         <div className="w-full">
           {/* Desktop Heading */}
-          <div className="hidden lg:block h-6 lg:h-8 w-2/4 md:w-1/4 mb-3 lg:mb-5 bg-tab-active animate-pulse"></div>
+          <div className="hidden lg:block h-6 lg:h-8 w-2/4 md:w-1/4 mb-3 lg:mb-5 skeleton rounded-md"></div>
           <p className="blur-sm text-justify text-tab-active animate-pulse">
             Lorem ipsum, dolor sit amet consectetur adipisicing elit. Suscipit
             ut, consequatur ipsam perspiciatis rerum molestiae incidunt

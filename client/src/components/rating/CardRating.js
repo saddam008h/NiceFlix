@@ -1,70 +1,16 @@
+import { FaStar } from "@react-icons/all-files/fa/FaStar";
+
+// Compact score badge shown on top of a poster.
 const CardRating = ({ item }) => {
+  if (!item || !(item.vote_average > 0)) return null;
   return (
-    <>
-    {item.vote_average > 0 ?
-      <div className="rating rating-sm pointer-events-none">
-        <input 
-          aria-label="card"
-          type="checkbox"
-          name="rating-6"
-          className="mask mask-star-2 bg-orange-400"
-          readOnly
-          defaultChecked={
-            item.vote_average <= 2 && item.vote_average > 0 ? true : false
-          }
-        />
-        <input 
-          aria-label="card"
-          type="checkbox"
-          name="rating-6"
-          className="mask mask-star-2 bg-orange-400"
-          readOnly
-          defaultChecked={
-            item.vote_average <= 5 && item.vote_average > 2 ? true : false
-          }
-        />
-        <input 
-          aria-label="card"
-          type="checkbox"
-          name="rating-6"
-          className="mask mask-star-2 bg-orange-400"
-          readOnly
-          defaultChecked={
-            item.vote_average <= 7 && item.vote_average > 5 ? true : false
-          }
-        />
-        <input 
-          aria-label="card"
-          type="checkbox"
-          name="rating-6"
-          className="mask mask-star-2 bg-orange-400"
-          readOnly
-          defaultChecked={
-            item.vote_average <= 9 && item.vote_average > 7 ? true : false
-          }
-        />
-        <input 
-          aria-label="card"
-          type="checkbox"
-          name="rating-6"
-          className="mask mask-star-2 bg-orange-400"
-          readOnly
-          defaultChecked={
-            item.vote_average > 9 || item.vote_average === 0 ? true : false
-          }
-        />
-      </div>
-      :
-      <div className="rating rating-sm pointer-events-none">
-        <input aria-label="card" type="checkbox" name="rating-6" className="rating-hidden hidden" readOnly checked />
-        <input aria-label="card" type="checkbox" name="rating-6" className="mask mask-star-2 bg-orange-400" />
-        <input aria-label="card" type="checkbox" name="rating-6" className="mask mask-star-2 bg-orange-400" />
-        <input aria-label="card" type="checkbox" name="rating-6" className="mask mask-star-2 bg-orange-400" />
-        <input aria-label="card" type="checkbox" name="rating-6" className="mask mask-star-2 bg-orange-400" />
-        <input aria-label="card" type="checkbox" name="rating-6" className="mask mask-star-2 bg-orange-400" />
-      </div>
-      }
-    </>
+    <span
+      className="inline-flex items-center gap-1 rounded-md bg-black/65 px-1.5 py-0.5 text-[11px] font-bold text-amber-300 ring-1 ring-white/10 backdrop-blur-sm"
+      aria-label={`Rated ${item.vote_average.toFixed(1)} out of 10`}
+    >
+      <FaStar className="text-[10px]" />
+      {item.vote_average.toFixed(1)}
+    </span>
   );
 };
 export default CardRating;

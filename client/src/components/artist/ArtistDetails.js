@@ -31,30 +31,30 @@ const ArtistDetails = ({data}) => {
       </div>
 
       {/* Tab Header */}
-      <div className="w-full grid grid-cols-3 justify-center mb-10 xl:mb-16 bg-card">
+      <div className="w-full grid grid-cols-3 gap-1 mx-4 md:mx-10 lg:mx-12 mb-8 xl:mb-12 border-b border-white/10">
         <button
           onClick={handleKnownFor}
-          className={`h-auto text-xs sm:text-base xl:text-lg xl:font-medium tab tab-lg tab-boxed py-5 md:py-5 ${
-            knownFor ? "tab-active" : ""
+          className={`nw-tab ${
+            knownFor ? "nw-tab-active" : ""
           }`}
         >
-          KNOWN FOR
+          Known for
         </button>
         <button
           onClick={handleCredits}
-          className={`h-auto text-xs sm:text-base xl:text-lg xl:font-medium tab tab-lg tab-boxed py-5 md:py-5 ${
-            credits ? "tab-active" : ""
+          className={`nw-tab ${
+            credits ? "nw-tab-active" : ""
           }`}
         >
-          CREDITS
+          Credits
         </button>
         <button
           onClick={handlePhotos}
-          className={`h-auto text-xs sm:text-base xl:text-lg xl:font-medium tab tab-lg tab-boxed py-5 md:py-5 ${
-            photos ? "tab-active" : ""
+          className={`nw-tab ${
+            photos ? "nw-tab-active" : ""
           }`}
         >
-          PHOTOS
+          Photos
         </button>
       </div>
 

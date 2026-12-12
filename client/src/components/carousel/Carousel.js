@@ -2,18 +2,14 @@ import { Link } from "react-router-dom";
 
 import { FaChevronLeft } from "@react-icons/all-files/fa/FaChevronLeft";
 import { FaChevronRight } from "@react-icons/all-files/fa/FaChevronRight";
-import { FaEllipsisH } from "@react-icons/all-files/fa/FaEllipsisH";
 
 import { useEffect, useRef, useState } from "react";
-import LoadingCard from "../../assets/LoadingCard.svg";
 import EmptyCard from "../../assets/EmptyCard.svg";
-import LazyImage from "../../loaders/LazyImage";
-import ExploreMore from "../../assets/ExploreMore.svg";
 import { useSelector, useDispatch } from "react-redux";
 import CardActions from "../general/CardActions";
 import { setCardAction } from "../../redux/layoutSlice";
 import { setUserInfo } from "../../redux/userSlice";
-import CardRating from "../rating/CardRating";
+import PosterCard from "../general/PosterCard";
 
 const Carousel = ({ data, heading, explore, mediaType }) => {
   const [dynamicWidth, setDynamicWidth] = useState(null);
@@ -78,20 +74,30 @@ const Carousel = ({ data, heading, explore, mediaType }) => {
     }
   };
 
+  const linkFor = (item) =>
+    item.media_type === "movie" || mediaType === "movie"
+      ? `/movies/${item.id}`
+      : item.media_type === "tv" || mediaType === "show"
+      ? `/shows/${item.id}`
+      : item.media_type === "person"
+      ? `/person/${item.id}`
+      : "";
+
   return (
-    <div className="w-full pl-4 md:pl-10 lg:pl-12">
+    <section className="w-full pl-4 md:pl-10 lg:pl-12">
       {/* Card Actions Body */}
       {cardAction && <CardActions mediaType={mediaType} />}
 
       {/* Heading */}
-      <div className="flex items-center font-medium mt-10 mb-2 sm:mb-3 md:mb-4 gap-4">
-        <h2 className="text-lg sm:text-2xl text-white">{heading}</h2>
+      <div className="mt-10 md:mt-12 mb-1 flex items-center justify-between gap-4 pr-4 md:pr-10 lg:pr-12">
+        <h2 className="section-title">{heading}</h2>
         {explore && (
           <Link
             to={explore}
-            className="btn btn-xs sm:btn-sm bg-card hover:bg-nav"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-brand-300 hover:text-white transition-colors"
           >
-            Explore All
+            Explore all
+            <FaChevronRight className="text-[10px]" />
           </Link>
         )}
       </div>
@@ -100,7 +106,7 @@ const Carousel = ({ data, heading, explore, mediaType }) => {
       <div className="relative h-fit w-full">
         {/* Carousel */}
         <div
-          className="carousel w-full lg:py-4 py-2 pr-2 space-x-4 rounded-box"
+          className="carousel w-full py-4 pr-2 space-x-4"
           ref={itemsContainerRef}
           onScroll={dynamicWidth > 768 ? handleScroll : () => null}
           onLoad={dynamicWidth > 768 ? handleScroll : () => null}
@@ -109,101 +115,56 @@ const Carousel = ({ data, heading, explore, mediaType }) => {
           {dynamicWidth > 768 && (
             <div
               ref={leftButtonRef}
-              className="hidden absolute top-[35%] -left-6 carousel-item z-10"
+              className="hidden absolute top-[36%] -left-5 carousel-item z-10"
             >
               <button
-                className="btn btn-ghost btn-circle"
+                aria-label="Scroll left"
+                className="grid h-11 w-11 place-items-center rounded-full bg-ink-900/90 text-white ring-1 ring-white/15 shadow-card backdrop-blur transition hover:bg-brand-500 hover:ring-brand-400"
                 onClick={() => handleSlider("left")}
               >
-                <FaChevronLeft className="text-white text-4xl cursor-pointer" />
+                <FaChevronLeft className="text-base" />
               </button>
             </div>
           )}
 
           {/* Items Container */}
           <div
-            className="flex gap-3 transition-all ease-in"
+            className="flex gap-3 md:gap-4 transition-all ease-in"
             ref={carouselContainerRef}
           >
             {/* Item */}
             {data &&
               data.results.map((item) => (
-                <div
+                <PosterCard
                   key={item.id}
-                  className={`last:mr-4 last:md:mr-10 last:lg:mr-12 aspect-[0.67/1] w-[26vw] xs:w-[28vw] sm:w-[22vw] md:w-[17vw] lg:w-[14.5vw] xl:w-[13.5vw] 2xl:w-[12vw] h-auto carousel-item flex flex-col rounded-md bg-nav cursor-pointer transition-all hover:scale-105 ease-in`}
-                >
-                  <Link
-                    aria-label="card"
-                    to={
-                      item.media_type === "movie" || mediaType === "movie"
-                        ? `/movies/${item.id}`
-                        : item.media_type === "tv" || mediaType === "show"
-                        ? `/shows/${item.id}`
-                        : item.media_type === "person"
-                        ? `/person/${item.id}`
-                        : ""
-                    }
-                  >
-                    <LazyImage
-                      src={
-                        item.poster_path ? poster + item.poster_path : EmptyCard
-                      }
-                      placeholder={LoadingCard}
-                      type="card"
-                    />
-                  </Link>
-                  <div className="flex flex-col gap-1 px-2 py-1 sm:py-2">
-                    <Link
-                      aria-label="card"
-                      to={
-                        item.media_type === "movie"
-                          ? `/movies/${item.id}`
-                          : item.media_type === "tv"
-                          ? `/shows/${item.id}`
-                          : item.media_type === "person"
-                          ? `/person/${item.id}`
-                          : ""
-                      }
-                    >
-                      <h2 className="hidden sm:block sm:text-sm sm:font-medium truncate">
-                        {item.original_title || item.original_name}
-                      </h2>
-                    </Link>
-                    <div className="hidden sm:flex items-center gap-2">
-                      {/* Card Rating Component */}
-                      <CardRating item={item} />
-                      <span className="hidden sm:inline-block">
-                        {item.vote_average.toFixed(1)}
-                      </span>
-                    </div>
-
-                    {/* Card Actions */}
-                    <div
-                      className="w-full flex justify-end items-center"
-                      onClick={() => {
-                        dispatch(setCardAction(true));
-                        dispatch(setUserInfo(item));
-                      }}
-                    >
-                      <FaEllipsisH className="text-lg" />
-                    </div>
-                    
-                  </div>
-                </div>
+                  className="carousel-item last:mr-4 last:md:mr-10 last:lg:mr-12 w-[28vw] sm:w-[22vw] md:w-[17vw] lg:w-[14.5vw] xl:w-[13vw] 2xl:w-[11.5vw]"
+                  to={linkFor(item)}
+                  src={item.poster_path ? poster + item.poster_path : EmptyCard}
+                  title={item.title || item.name || item.original_title || item.original_name}
+                  subtitle={(item.release_date || item.first_air_date || "").substring(0, 4)}
+                  item={item}
+                  onMore={() => {
+                    dispatch(setCardAction(true));
+                    dispatch(setUserInfo(item));
+                  }}
+                />
               ))}
 
             {/* Explore More */}
             {explore && (
               <Link
-                aria-label="card"
-                className={`last:mr-4 last:md:mr-10 last:lg:mr-12 aspect-[0.67/1] w-[26vw] xs:w-[28vw] sm:w-[22vw] md:w-[17vw] lg:w-[14.5vw] xl:w-[13.5vw] 2xl:w-[12vw] h-auto flex flex-col rounded-md bg-nav cursor-pointer transition-all hover:scale-105 ease-in`}
+                aria-label={`Explore all ${heading}`}
+                className="group carousel-item last:mr-4 last:md:mr-10 last:lg:mr-12 w-[28vw] sm:w-[22vw] md:w-[17vw] lg:w-[14.5vw] xl:w-[13vw] 2xl:w-[11.5vw]"
                 to={explore}
               >
-                <img
-                  src={ExploreMore}
-                  alt=""
-                  className="rounded-t-md h-full w-full object-cover"
-                />
+                <div className="relative flex aspect-[2/3] w-full flex-col items-center justify-center gap-3 overflow-hidden rounded-xl bg-gradient-to-br from-brand-500/25 via-ink-800 to-aqua-500/15 ring-1 ring-white/10 transition duration-300 group-hover:-translate-y-1 group-hover:ring-brand-400/60 group-hover:shadow-glow">
+                  <span className="grid h-12 w-12 place-items-center rounded-full bg-brand-gradient text-white shadow-glow transition-transform group-hover:scale-110">
+                    <FaChevronRight />
+                  </span>
+                  <span className="px-3 text-center text-sm font-semibold text-white">
+                    Explore all
+                  </span>
+                </div>
               </Link>
             )}
           </div>
@@ -213,18 +174,19 @@ const Carousel = ({ data, heading, explore, mediaType }) => {
         {dynamicWidth > 768 && (
           <div
             ref={rightButtonRef}
-            className="hidden md:block absolute top-[35%] right-0 carousel-item z-10"
+            className="hidden md:block absolute top-[36%] right-3 carousel-item z-10"
           >
             <button
-              className="btn btn-ghost btn-circle"
+              aria-label="Scroll right"
+              className="grid h-11 w-11 place-items-center rounded-full bg-ink-900/90 text-white ring-1 ring-white/15 shadow-card backdrop-blur transition hover:bg-brand-500 hover:ring-brand-400"
               onClick={() => handleSlider("right")}
             >
-              <FaChevronRight className="text-white text-4xl cursor-pointer" />
+              <FaChevronRight className="text-base" />
             </button>
           </div>
         )}
       </div>
-    </div>
+    </section>
   );
 };
 

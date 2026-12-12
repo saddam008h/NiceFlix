@@ -6,7 +6,7 @@ const ProductionDepartment = ({ mediaFilter, data }) => {
       <h2 className="md:text-lg lg:text-xl font-medium mb-2">Production</h2>
       <table className="w-full border-collapse mb-8 md:mb-10">
         <thead>
-          <tr className="text-left bg-nav grid grid-cols-2 md:grid-cols-3 items-center justify-start p-3">
+          <tr className="text-left text-xs uppercase tracking-wider text-slate-400 bg-card rounded-t-xl grid grid-cols-2 md:grid-cols-3 items-center justify-start p-3">
             <th>YEAR</th>
             <th>NAME</th>
           </tr>
@@ -22,7 +22,7 @@ const ProductionDepartment = ({ mediaFilter, data }) => {
               .map((item) => (
                 <tr
                   key={item.id}
-                  className="bg-card border-b border-b-nav grid grid-cols-2 md:grid-cols-3 items-center justify-center p-3"
+                  className="bg-card/50 hover:bg-card border-b border-white/5 transition grid grid-cols-2 md:grid-cols-3 items-center justify-center p-3"
                 >
                   {item.release_date || item.first_air_date ? (
                     <td className="md:mr-8">

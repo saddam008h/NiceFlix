@@ -16,7 +16,7 @@ const UserMovies = ({data}) => {
           <>
         {/* Filter */}
         <div className="flex items-center">
-          <select className="select select-sm sm:select-md focus:outline-none bg-nav"
+          <select className="select select-sm sm:select-md focus:outline-none bg-card border-white/10 rounded-xl"
             onChange={handleSaveType}
           >
             <option className="focus:outline-none" value="">

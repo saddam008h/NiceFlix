@@ -1,41 +1,55 @@
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { useEffect, useState, useRef } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { BiSearch } from "@react-icons/all-files/bi/BiSearch";
 import { useSelector } from "react-redux";
+import Logo from "./Logo";
+
+const NAV_LINKS = [
+  { to: "/", label: "Home", end: true },
+  { to: "/movies", label: "Movies" },
+  { to: "/shows", label: "TV Shows" },
+];
+
+// Pages that open with a full-bleed hero, where the bar starts transparent.
+const HERO_PAGES = ["/", "/movies", "/shows"];
+
 const Navbar = () => {
   const searchBarRef = useRef();
   const searchInputRef = useRef();
+  const wasInputOpen = useRef(false);
   const [isClicked, setIsClicked] = useState(false);
-  const [showSearchIcon, setShowSearchIcon] = useState(false);
   const [isInputOpen, setIsInputOpen] = useState(false);
-  const [input, setInput] = useState("");
-  const [lastPage, setLastPage] = useState("");
+  const [lastPage, setLastPage] = useState("/");
+  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
   const [searchParam, setSearchParam] = useSearchParams();
-  const [userName, setUserName] = useState("");
 
   const user = useSelector((state) => state.user.user);
-  //just add search icon at home not at login
 
   useEffect(() => {
     if (location && !location.pathname.includes("/search")) {
-      setLastPage(location.pathname);
+      setLastPage(location.pathname + location.search);
     }
-    //extra
     setIsClicked(false);
-  }, [location.pathname]);
-  console.log('her is path',location.pathname)
+  }, [location]);
 
-  //searching
-  // Handle Search Params
+  // Keep the search box open when someone lands straight on a search URL.
+  useEffect(() => {
+    if (location.pathname === "/search" && searchParam.get("q")) {
+      setIsInputOpen(true);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Searching
   const handleSearchParam = (e) => {
     const term = e.target.value;
     if (term) {
       navigate({
         pathname: "/search",
-        search: `?q=${term}`,
+        search: `?q=${encodeURIComponent(term)}`,
       });
     }
     // Go back to previous page
@@ -45,47 +59,32 @@ const Navbar = () => {
     }
   };
 
+  // When the search box closes, return to the page the person was on.
   useEffect(() => {
-    if (!isInputOpen) {
+    if (wasInputOpen.current && !isInputOpen && location.pathname === "/search") {
       navigate(lastPage);
     }
+    wasInputOpen.current = isInputOpen;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isInputOpen]);
 
   useEffect(() => {
-    
+    if (isInputOpen && searchInputRef.current) searchInputRef.current.focus();
+  }, [isInputOpen]);
 
-    window.addEventListener("scroll", handleScroll);
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
+  useEffect(() => {
+    const handleScroll = () => {
+      const y = window.scrollY || document.documentElement.scrollTop;
+      setScrolled(y > 20);
     };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const handleScroll = () => {
+  const solid = scrolled || isClicked || !HERO_PAGES.includes(location.pathname);
 
-    const navbar = document.getElementById("navbar");
-    const scrolled = window.scrollY || document.documentElement.scrollTop;
-    if((location.pathname === '/' || location.pathname === '/movies' || location.pathname === '/shows'))
-    {
-      if (scrolled > 20) {
-        navbar.classList.add("navbar-scrolled");
-      }else{
-        navbar.classList.remove("navbar-scrolled");
-      }
-
-    }else {
-      navbar.classList.add("navbar-scrolled");
-    }
-
-  };
-
-
-  const handleMenuClick = () => {
-    if (isClicked) setIsClicked(false);
-    else setIsClicked(true);
-  };
-
-  //search box
+  const handleMenuClick = () => setIsClicked((open) => !open);
 
   const handleSearchButtonClick = () => {
     setIsInputOpen(true);
@@ -97,12 +96,13 @@ const Navbar = () => {
       !searchBarRef.current.contains(e.target) &&
       e.target.id !== "searchButton" &&
       e.target.id !== "searchIcon" &&
-      searchInputRef.current.value == ""
+      searchInputRef.current &&
+      searchInputRef.current.value === ""
     ) {
       setIsInputOpen(false);
     }
   };
-  //outside click
+
   // Handle search bar open & close
   useEffect(() => {
     document.addEventListener("click", handleClickOutside, true);
@@ -111,117 +111,128 @@ const Navbar = () => {
     };
   }, []);
 
+  const linkClass = ({ isActive }) =>
+    `relative px-3 py-2 text-sm font-semibold rounded-lg transition-colors ${
+      isActive
+        ? "text-white after:absolute after:left-3 after:right-3 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-brand-gradient"
+        : "text-slate-300 hover:text-white hover:bg-white/5"
+    }`;
+
   return (
-    <>
-      <div
-        id="navbar"
-        className={`z-50 mb-8 flex fixed left-0 right-0  bg-transparent px-3 xl:px-6 py-4 xl:py-2 border-r border-card`}
-      >
-        <div className="flex xl:p-3 mr-auto font-semibold text-lg text-white ">
-          <div className="text-red-500 xl:mr-10  mr-2 font-extrabold xl:text-3xl">
-            NextWatch
-          </div>
-          {/* responsive */}
-          <div
-            onClick={handleMenuClick}
-            className="hover:text-gray-300 xl:hidden text-white cursor-pointer mt-1 xl:mt-2 text-sm mb-1 relative"
-          >
-            Menu <i class="bx bx-chevron-down text-2xl absolute xl:top-1"></i>
-            <div className="absolute">
-              <div
-                className={` ${
-                  isClicked ? "flex" : "hidden"
-                } flex-col items-center gap-6 border border-t-white border-t-4 border-gray-600 py-5 absolute top-4 z-50 -left-16 bg-gray-800 opacity-90 w-48`}
-              >
-                <div className="arrow text-white cursor-pointer "></div>
-                <Link to="/">
-                  {" "}
-                  <div className="hover:text-white cursor-pointer">
-                    Home
-                  </div>{" "}
-                </Link>
-                <Link to="/movies">
-                  <div className="hover:text-white cursor-pointer">Movies</div>
-                </Link>
-                <Link to="/shows">
-                  <div className="hover:text-white cursor-pointer">
-                    TV Shows
-                  </div>
-                </Link>
-              </div>
-            </div>
-          </div>
-          {/* Home */}
-          <div className="hidden xl:flex space-x-8">
-            <button className="hover:text-gray-300">
-              <Link to="/">
-                <p>Home</p>
-              </Link>
-            </button>
-            {/* Movies */}
-            <button aria-label="Movies" className="hover:text-gray-300">
-              <Link to="/movies" aria-label="Movies">
-                Movies
-              </Link>
-            </button>
-            {/* Shows */}
-            <button className="hover:text-gray-300">
-              <Link to="/shows" aria-label="Shows">
-                TV Shows
-              </Link>
-            </button>
-            {/* Search */}
-          </div>
+    <header
+      id="navbar"
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+        solid
+          ? "navbar-solid"
+          : "bg-gradient-to-b from-black/70 via-black/30 to-transparent"
+      }`}
+    >
+      <nav className="flex items-center gap-3 h-16 lg:h-[72px] px-4 md:px-10 lg:px-12">
+        <Logo />
+
+        {/* Desktop links */}
+        <div className="hidden lg:flex items-center gap-1 ml-8">
+          {NAV_LINKS.map((link) => (
+            <NavLink key={link.to} to={link.to} end={link.end} className={linkClass}>
+              {link.label}
+            </NavLink>
+          ))}
         </div>
-        <button
-          id="searchButton"
-          className={`${
-            isInputOpen ? "hidden" : "block"
-          } xl:text-3xl text-xl text-white mr-2 xl:mr-5 xl:mt-0 `}
-          onClick={handleSearchButtonClick}
-        >
-          <BiSearch />
-        </button>
-        {isInputOpen && (
-          <div
-            id="searchIcon"
-            ref={searchBarRef}
-            className="search-input-container flex absolute top-3 right-20 xl:top-4 xl:right-36 border border-solid border-white transition-all duration-5000 transform translate-x-full "
-          >
-            <div className="bg-gray-900 opacity-90 xl:opacity-80 top-7 pt-1 xl:pt-2 pl-1 text-3xl">
-              <BiSearch />
-            </div>
-            <input
-              onChange={handleSearchParam}
-              value={searchParam.get("q") ? searchParam.get("q") : ""}
-              ref={searchInputRef}
-              type="text"
-              placeholder="Search..."
-              className="search-input text-lg xl:p-2 p-0 text-white font-semibold xl:w-80 w-54 bg-gray-900 opacity-90 xl:opacity-80 outline-none "
-            />
-            {searchParam.get("q") && (
-              <i
-                onClick={() => {
-                  setSearchParam("");
-                }}
-                class="bx bx-x bg-gray-900 cursor-pointer hover:text-white opacity-90 xl:opacity-80 top-7 pt-1 xl:pt-2 text-3xl"
-              ></i>
-            )}
-          </div>
-        )}
-        <Link to="/account">
-          {!user ? (
-            <button className="p-2 xl:w-24 xl:h-10 text-white text-xs font-bold rounded-md xl:mt-3 bg-red-600 hover:bg-red-700">
-              SIGN IN
+
+        <div className="ml-auto flex items-center gap-2 sm:gap-3">
+          {/* Search */}
+          {!isInputOpen ? (
+            <button
+              id="searchButton"
+              aria-label="Search"
+              onClick={handleSearchButtonClick}
+              className="grid place-items-center h-10 w-10 rounded-full text-slate-200 hover:text-white hover:bg-white/10 transition"
+            >
+              <BiSearch className="text-xl pointer-events-none" />
             </button>
           ) : (
-            <div className="xl:text-2xl xl:mt-3  text-white font-extrabold">
-              {user.firstName}
+            <div
+              id="searchIcon"
+              ref={searchBarRef}
+              className="fadeImage flex items-center gap-2 h-10 w-[52vw] sm:w-72 lg:w-80 rounded-full bg-ink-800/90 ring-1 ring-white/10 focus-within:ring-brand-400/70 px-3 backdrop-blur-md"
+            >
+              <BiSearch className="text-lg text-slate-400 shrink-0" />
+              <input
+                onChange={handleSearchParam}
+                value={searchParam.get("q") ? searchParam.get("q") : ""}
+                ref={searchInputRef}
+                type="text"
+                aria-label="Search movies, shows and people"
+                placeholder="Search movies, shows, people"
+                className="w-full bg-transparent text-sm text-white placeholder:text-slate-500 outline-none focus-visible:outline-none"
+              />
+              {searchParam.get("q") && (
+                <button
+                  aria-label="Clear search"
+                  onClick={() => setSearchParam("")}
+                  className="text-slate-400 hover:text-white"
+                >
+                  <i className="bx bx-x text-2xl leading-none"></i>
+                </button>
+              )}
             </div>
           )}
-        </Link>
-      </div>
-    </>
+
+          {/* Account */}
+          <Link to="/account" aria-label={user ? "Your account" : "Sign in"}>
+            {!user ? (
+              <span className="btn-brand !px-4 !py-2">
+                <i className="bx bx-user text-base leading-none"></i>
+                <span className="hidden sm:inline">Sign in</span>
+              </span>
+            ) : (
+              <span className="flex items-center gap-2 rounded-full pl-1 pr-1 sm:pr-3 py-1 bg-white/5 ring-1 ring-white/10 hover:bg-white/10 transition">
+                <span className="grid place-items-center h-8 w-8 rounded-full bg-brand-gradient text-sm font-bold text-white">
+                  {user.firstName?.charAt(0)?.toUpperCase()}
+                </span>
+                <span className="hidden sm:inline text-sm font-semibold text-white max-w-[8rem] truncate">
+                  {user.firstName}
+                </span>
+              </span>
+            )}
+          </Link>
+
+          {/* Mobile menu toggle */}
+          <button
+            onClick={handleMenuClick}
+            aria-label={isClicked ? "Close menu" : "Open menu"}
+            aria-expanded={isClicked}
+            className="lg:hidden grid place-items-center h-10 w-10 rounded-full text-slate-200 hover:text-white hover:bg-white/10 transition"
+          >
+            <i className={`bx ${isClicked ? "bx-x" : "bx-menu"} text-2xl leading-none`}></i>
+          </button>
+        </div>
+      </nav>
+
+      {/* Mobile menu panel */}
+      {isClicked && (
+        <div className="lg:hidden fadeImage border-t border-white/5 px-4 md:px-10 pb-4">
+          <div className="flex flex-col gap-1 pt-3">
+            {NAV_LINKS.map((link) => (
+              <NavLink
+                key={link.to}
+                to={link.to}
+                end={link.end}
+                className={({ isActive }) =>
+                  `px-4 py-3 rounded-xl text-base font-semibold transition ${
+                    isActive
+                      ? "bg-brand-500/15 text-white ring-1 ring-brand-400/30"
+                      : "text-slate-300 hover:bg-white/5 hover:text-white"
+                  }`
+                }
+              >
+                {link.label}
+              </NavLink>
+            ))}
+          </div>
+        </div>
+      )}
+    </header>
   );
 };
 export default Navbar;

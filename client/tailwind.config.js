@@ -9,11 +9,13 @@ module.exports = {
       ...defaultTheme.screens,
     },
     extend: {
+      fontFamily: {
+        sans: ['"Plus Jakarta Sans"', ...defaultTheme.fontFamily.sans],
+      },
       boxShadow: {
-        "hero-top-super-small": "0px 15px 17.5px 37.5px rgba(0,0,0,1)",
-        "hero-top-small": "0px 30px 35px 75px rgba(0,0,0,1)",
-        "hero-top": "0px -10px 100px 100px rgba(0,0,0,1)",
-        "hero-right": "-990vw 0px 8vw 1000vw rgba(0,0,0,1)",
+        glow: "0 10px 30px -10px rgba(124, 92, 255, 0.55)",
+        "glow-lg": "0 20px 50px -15px rgba(124, 92, 255, 0.6)",
+        card: "0 18px 40px -18px rgba(0, 0, 0, 0.9)",
       },
       width: {
         "card-x-small": "calc(33.33% - 7.33326px)",
@@ -21,18 +23,75 @@ module.exports = {
         "card-large": "calc(20% - 14.4px)",
       },
       colors: {
-        nav: "#000000",
-        background: "#111111",
-        card: "#222",
-        tabs: "#333",
-        "tab-active": "#444",
+        // Surfaces (names kept so every existing component picks up the new theme)
+        nav: "#0B1020",
+        background: "#070A13",
+        card: "#111829",
+        tabs: "#1A2238",
+        "tab-active": "#252F4A",
+        ink: {
+          950: "#070A13",
+          900: "#0B1020",
+          800: "#111829",
+          700: "#1A2238",
+          600: "#252F4A",
+          500: "#36415F",
+        },
+        brand: {
+          50: "#F2EFFF",
+          100: "#E4DEFF",
+          200: "#CBBEFF",
+          300: "#AD99FF",
+          400: "#9479FF",
+          500: "#7C5CFF",
+          600: "#6A45F5",
+          700: "#5A36D6",
+        },
+        aqua: {
+          300: "#67E8F9",
+          400: "#22D3EE",
+          500: "#06B6D4",
+        },
+      },
+      backgroundImage: {
+        "brand-gradient": "linear-gradient(135deg, #7C5CFF 0%, #22D3EE 100%)",
       },
     },
   },
   plugins: [require("daisyui")],
 
-  // daisyUI config (optional)
   daisyui: {
-    themes: ["dark"]
+    themes: [
+      {
+        nextwatch: {
+          primary: "#7C5CFF",
+          "primary-focus": "#6A45F5",
+          "primary-content": "#FFFFFF",
+          secondary: "#22D3EE",
+          "secondary-focus": "#06B6D4",
+          "secondary-content": "#04121A",
+          accent: "#FBBF24",
+          "accent-content": "#1A1200",
+          neutral: "#1A2238",
+          "neutral-focus": "#252F4A",
+          "neutral-content": "#E2E8F0",
+          "base-100": "#070A13",
+          "base-200": "#0B1020",
+          "base-300": "#111829",
+          "base-content": "#CBD5E1",
+          info: "#38BDF8",
+          success: "#34D399",
+          warning: "#FBBF24",
+          error: "#F87171",
+          "--rounded-box": "1rem",
+          "--rounded-btn": "0.75rem",
+          "--rounded-badge": "1rem",
+          "--animation-btn": "0.2s",
+          "--btn-text-case": "none",
+          "--btn-focus-scale": "0.98",
+          "--tab-radius": "0.5rem",
+        },
+      },
+    ],
   },
 };
