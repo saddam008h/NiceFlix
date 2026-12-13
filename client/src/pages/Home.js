@@ -8,7 +8,6 @@ import {
   useGetMovieListQuery,
   useGetShowListQuery,
   useGetMovieGenrePageQuery,
-  useGetShowGenrePageQuery,
 } from "../redux/tmdbApi";
 import MainScreen from "../loaders/screens/MainScreen";
 
@@ -33,36 +32,27 @@ const movieGenre = (id, heading) => ({
   explore: `/movies/genre/${id}`,
   mediaType: "movie",
 });
-const showGenre = (id, heading) => ({
-  useQuery: useGetShowGenrePageQuery,
-  arg: { genre: id, page: 1 },
-  heading,
-  explore: `/shows/genre/${id}`,
-  mediaType: "show",
-});
-
-// Rows below the two trending rows, mixed so movies and shows alternate.
+// Rows below the two trending rows. Show genre rows are left out because the
+// backend's show genre endpoint does not filter by genre yet.
 const MORE_ROWS = [
   movieList("popular", "Popular Movies", "/movies/category/popular"),
   showList("popular", "Popular Shows", "/shows/category/popular"),
   movieList("now_playing", "Now Playing in Theaters", "/movies/category/now-playing"),
   movieGenre(28, "Action Movies"),
-  showGenre(10765, "Sci-Fi & Fantasy Shows"),
+  showList("on_the_air", "On TV This Week", "/shows/category/on-the-air"),
   movieList("top_rated", "Top-Rated Movies", "/movies/category/top-rated"),
   movieGenre(35, "Comedy Movies"),
-  showGenre(80, "Crime Shows"),
   movieGenre(27, "Horror Movies"),
   showList("top_rated", "Top-Rated Shows", "/shows/category/top-rated"),
   movieGenre(878, "Sci-Fi Movies"),
   movieGenre(16, "Animated Movies"),
-  showGenre(16, "Animated Shows"),
   movieGenre(53, "Thrillers"),
-  showGenre(35, "Comedy Shows"),
   movieList("upcoming", "Coming Soon", "/movies/category/upcoming"),
-  movieGenre(10749, "Romance Movies"),
-  showGenre(10759, "Action & Adventure Shows"),
-  movieGenre(99, "Documentaries"),
+  movieGenre(80, "Crime Movies"),
   showList("airing_today", "Airing Today", "/shows/category/airing-today"),
+  movieGenre(10749, "Romance Movies"),
+  movieGenre(12, "Adventure Movies"),
+  movieGenre(99, "Documentaries"),
 ];
 
 const Home = () => {
