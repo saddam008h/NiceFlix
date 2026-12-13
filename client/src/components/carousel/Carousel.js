@@ -20,6 +20,12 @@ const Carousel = ({ data, heading, explore, mediaType }) => {
   const poster = useSelector((state) => state.layout.poster);
   const cardAction = useSelector((state) => state.layout.cardAction);
   const dispatch = useDispatch();
+  // Only the row whose card was tapped shows the actions sheet, so rows don't stack copies of it.
+  const [ownsAction, setOwnsAction] = useState(false);
+
+  useEffect(() => {
+    if (!cardAction) setOwnsAction(false);
+  }, [cardAction]);
 
   useEffect(() => {
     // setDynamicWidth on first mount
@@ -86,7 +92,7 @@ const Carousel = ({ data, heading, explore, mediaType }) => {
   return (
     <section className="w-full pl-4 md:pl-10 lg:pl-12">
       {/* Card Actions Body */}
-      {cardAction && <CardActions mediaType={mediaType} />}
+      {cardAction && ownsAction && <CardActions mediaType={mediaType} />}
 
       {/* Heading */}
       <div className="mt-10 md:mt-12 mb-1 flex items-center justify-between gap-4 pr-4 md:pr-10 lg:pr-12">
@@ -144,6 +150,7 @@ const Carousel = ({ data, heading, explore, mediaType }) => {
                   subtitle={(item.release_date || item.first_air_date || "").substring(0, 4)}
                   item={item}
                   onMore={() => {
+                    setOwnsAction(true);
                     dispatch(setCardAction(true));
                     dispatch(setUserInfo(item));
                   }}
