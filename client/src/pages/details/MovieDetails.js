@@ -16,7 +16,7 @@ const MovieDetails = () => {
       {!isLoading && data ?
       <>
         {/* Back Navigation */}
-        <BackNavigation />
+        <BackNavigation overlay />
         {/* Hero */}
         <Hero data={data} error={error}  />
         {/* Details Tab */}

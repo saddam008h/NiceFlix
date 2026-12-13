@@ -13,6 +13,9 @@ const NAV_LINKS = [
 
 // Pages that open with a full-bleed hero, where the bar starts transparent.
 const HERO_PAGES = ["/", "/movies", "/shows"];
+// Movie and show details pages open with a full-bleed backdrop too.
+const isHeroPage = (path) =>
+  HERO_PAGES.includes(path) || /^\/(movies|shows)\/\d+\/?$/.test(path);
 
 const Navbar = () => {
   const searchBarRef = useRef();
@@ -82,7 +85,7 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const solid = scrolled || isClicked || !HERO_PAGES.includes(location.pathname);
+  const solid = scrolled || isClicked || !isHeroPage(location.pathname);
 
   const handleMenuClick = () => setIsClicked((open) => !open);
 
